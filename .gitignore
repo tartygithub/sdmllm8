@@ -1,0 +1,16 @@
+.gradle/
+**/build/
+bin/
+out/
+target/
+.idea/
+*.class
+*.log
+__pycache__/
+.pytest_cache/
+data/
+*.pdf
+*.txt
+*.bin
+*.json
+**/bootRun.log
