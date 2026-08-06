@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  core-backend:
+    build:
+      context: ./core-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      - ai-rag-service
+    volumes:
+      - backend-storage:/data/storage
+
+  ai-rag-service:
+    build:
+      context: ./ai-rag-service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ai-data:/app/data
+
+volumes:
+  backend-storage:
+  ai-data:
