@@ -16,11 +16,10 @@ jobs:
       with:
         java-version: '21'
         distribution: 'temurin'
-        cache: gradle
     - name: Build with Gradle
       run: |
         cd core-backend
-        ./gradlew build -x test
+        gradle build -x test
 
   build-python:
     runs-on: ubuntu-latest
